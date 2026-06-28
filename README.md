@@ -1,4 +1,8 @@
 # DAEG OMNIS — Commercial Ecosystem
+
+© 2026 Pavlov Kirill Leonidovich. Proprietary. All rights reserved.
+Contact: itorusat@gmail.com
+
 **Bio-mimetic Gradient Modulation · Production Release 1.0**
 
 ---
