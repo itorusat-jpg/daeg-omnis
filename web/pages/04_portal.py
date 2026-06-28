@@ -19,7 +19,8 @@ st.markdown("*Manage your API keys and monitor usage.*")
 st.divider()
 
 # ── Config ────────────────────────────────────────────────────────────────────
-DEFAULT_API_URL = "http://localhost:8000"
+# Set your deployment URL here
+DEFAULT_API_URL = "https://your-deployment-url"
 
 # ── Server connection ─────────────────────────────────────────────────────────
 with st.sidebar:
@@ -249,7 +250,7 @@ criterion = nn.CrossEntropyLoss()
 optimizer = DAEGOptimizer(
     model.parameters(),
     api_key="dt_your_trial_key",
-    server_url="https://api.daeg-omnis.ai",
+    server_url="https://your-deployment-url",  # Set your deployment URL here
     mode="remote",
     total_steps=n_epochs * steps_per_epoch,
 )
@@ -280,7 +281,7 @@ from daeg_client import DAEGOptimizer
 optimizer = DAEGOptimizer(
     model.parameters(),
     api_key="dp_your_premium_key",
-    server_url="https://api.daeg-omnis.ai",
+    server_url="https://your-deployment-url",  # Set your deployment URL here
     mode="local",               # or mode="auto" — auto-selects by model size
     total_steps=n_epochs * steps_per_epoch,
     daeg_config={

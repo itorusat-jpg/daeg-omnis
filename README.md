@@ -1,5 +1,6 @@
 # DAEG OMNIS
-© 2026 Pavlov Kirill Leonidovich. Proprietary.
+© 2026 Pavlov Kirill Leonidovich.
+Proprietary. All rights reserved.
 Contact: itorusat@gmail.com
 
 ## What is it
@@ -24,18 +25,28 @@ Noise-robustness detail (Auto-Rubber vs fixed-λ baseline):
 | 40% | 95.00% | **95.28%** | +0.28pp |
 | 60% | 90.00% | **90.83%** | +0.83pp |
 
-## Access Tiers
-Trial:   API access, 1000 calls/day, free
-Premium: Unlimited + local binary + Fisher
-         protection for continual learning
-
+## Access
+This software is proprietary.
+Access is provided via API and licensing agreements.
 For access and pricing: itorusat@gmail.com
 
+Planned tiers: Trial (API access, 1000 calls/day) and Premium (unlimited +
+local binary + Fisher protection for continual learning) — see "Access
+Tiers — Full Comparison" below for the full feature breakdown.
+
 ## Status
+Current status: Private beta / Benchmarking phase
+Public API: Coming soon
+PyPI package: Coming soon
+
 ✓ 5-stage benchmark complete
 ✓ Proprietary API architecture ready
 ⏳ Hosting deployment: in progress
-⏳ Public access: coming soon
+
+## License
+Copyright (c) 2026 Pavlov Kirill Leonidovich
+All rights reserved. Proprietary software.
+See LICENSE file for details.
 
 ---
 
@@ -157,7 +168,7 @@ model = nn.Sequential(nn.Linear(784, 256), nn.ReLU(), nn.Linear(256, 10))
 optimizer = DAEGOptimizer(
     model.parameters(),
     api_key="dt_your_trial_key_here",
-    server_url="https://api.daeg-omnis.ai",
+    server_url="https://your-deployment-url",  # Set your deployment URL here
     mode="remote",            # explicit Trial mode
     total_steps=n_epochs * steps_per_epoch,
 )
@@ -191,7 +202,7 @@ from daeg_client import DAEGOptimizer
 optimizer = DAEGOptimizer(
     model.parameters(),
     api_key="dp_your_premium_key_here",
-    server_url="https://api.daeg-omnis.ai",
+    server_url="https://your-deployment-url",  # Set your deployment URL here
     mode="local",             # compiled binary, zero HTTP latency per step
     total_steps=n_epochs * steps_per_epoch,
     daeg_config={
@@ -335,20 +346,18 @@ Response:
 ```bash
 # 1. Configure environment
 cp docker/.env.example docker/.env
-# Edit docker/.env — set SECRET_KEY, POSTGRES_PASSWORD
+# Edit docker/.env — set SECRET_KEY, POSTGRES_PASSWORD, SERVER_URL
 
 # 2. Build and start
 docker compose -f docker/docker-compose.yml up -d
-
-# 3. Verify
-curl http://localhost:8000/health
-# → {"status":"ok","version":"1.0.0","active_sessions":0}
-
-# 4. Create your first API key
-curl -X POST http://localhost:8000/auth/keys \
-     -H "Content-Type: application/json" \
-     -d '{"email":"you@example.com","tier":"trial"}'
 ```
+
+Once deployed, verify health and create your first API key against your
+own deployment URL (`https://your-deployment-url/health`,
+`POST https://your-deployment-url/auth/keys`).
+
+API endpoint will be available upon release.
+Contact itorusat@gmail.com for early access.
 
 ### Build Premium binary
 

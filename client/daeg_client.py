@@ -8,7 +8,7 @@ Usage — remote (Trial):
     optimizer = DAEGOptimizer(
         model.parameters(),
         api_key="dt_...",
-        server_url="https://api.daeg-omnis.ai",
+        server_url="https://your-deployment-url",  # Set your deployment URL here
         mode="remote",
         daeg_config={...},
     )
@@ -17,7 +17,7 @@ Usage — local (Premium, requires compiled daeg_core binary):
     optimizer = DAEGOptimizer(
         model.parameters(),
         api_key="dp_...",
-        server_url="https://api.daeg-omnis.ai",
+        server_url="https://your-deployment-url",  # Set your deployment URL here
         mode="local",
         daeg_config={...},
     )
@@ -26,7 +26,7 @@ Usage — auto (selects mode by model size):
     optimizer = DAEGOptimizer(
         model.parameters(),
         api_key="...",
-        server_url="https://api.daeg-omnis.ai",
+        server_url="https://your-deployment-url",  # Set your deployment URL here
         mode="auto",   # remote if n_params <= 1M, else local
     )
 """

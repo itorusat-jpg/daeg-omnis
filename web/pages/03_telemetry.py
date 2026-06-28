@@ -50,8 +50,8 @@ if mode == "🔌 Connected (API session)":
     with col1:
         api_url = st.text_input(
             "API server URL",
-            value="http://localhost:8000",
-            placeholder="https://api.daeg-omnis.ai",
+            value="",
+            placeholder="https://your-deployment-url",
         )
         api_key = st.text_input("API key", type="password", placeholder="dt_... or dp_...")
     with col2:
