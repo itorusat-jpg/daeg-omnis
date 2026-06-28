@@ -1,17 +1,41 @@
-# DAEG OMNIS — Commercial Ecosystem
-
-© 2026 Pavlov Kirill Leonidovich. Proprietary. All rights reserved.
+# DAEG OMNIS
+© 2026 Pavlov Kirill Leonidovich. Proprietary.
 Contact: itorusat@gmail.com
 
-**Bio-mimetic Gradient Modulation · Production Release 1.0**
+## What is it
+Full commercial gradient modulation system.
+13-stage bio-mimetic pipeline with cognitive
+state machine, auto-rubber damping, Fisher
+protection, and living memory.
 
----
+## Key Results
+- Gradient std: 40× lower than AdamW
+- Zero NaN/Inf across all experiments
+- Noise sensor: state transitions scale
+  automatically with noise level
+- Task boundary auto-detection
 
-## What is DAEG OMNIS?
+Noise-robustness detail (Auto-Rubber vs fixed-λ baseline):
 
-DAEG OMNIS is a gradient modulation system that treats neural network training as a cognitive process. Instead of applying a fixed learning rate, it runs each gradient through a 13-stage bio-mimetic pipeline — modelling rhythm, memory, adaptation, and logical compatibility — before applying it to model weights.
+| Noise Level | Baseline (fixed λ) | DAEG Auto-Rubber | Improvement |
+|---|---|---|---|
+| 0% | 96.39% | 96.39% | 0 |
+| 20% | 95.83% | **96.39%** | +0.56pp |
+| 40% | 95.00% | **95.28%** | +0.28pp |
+| 60% | 90.00% | **90.83%** | +0.83pp |
 
-The system was validated across five benchmark stages measuring gradient stability, noise resistance, and continual-learning boundary detection. It is now available as a hosted API (Trial) and a compiled local binary (Premium).
+## Access Tiers
+Trial:   API access, 1000 calls/day, free
+Premium: Unlimited + local binary + Fisher
+         protection for continual learning
+
+For access and pricing: itorusat@gmail.com
+
+## Status
+✓ 5-stage benchmark complete
+✓ Proprietary API architecture ready
+⏳ Hosting deployment: in progress
+⏳ Public access: coming soon
 
 ---
 
@@ -103,22 +127,7 @@ Result: λ_auto sits at ~1.8 during normal training, spikes toward φ² ≈ 2.61
 
 ---
 
-## Validated Results
-
-| Noise Level | Baseline (fixed λ) | DAEG Auto-Rubber | Improvement |
-|---|---|---|---|
-| 0% | 96.39% | 96.39% | 0 |
-| 20% | 95.83% | **96.39%** | +0.56pp |
-| 40% | 95.00% | **95.28%** | +0.28pp |
-| 60% | 90.00% | **90.83%** | +0.83pp |
-
-Gradient standard deviation vs AdamW on ResNet-equivalent: **40× lower**.
-
-Zero NaN/Inf events across all 5 benchmark stages.
-
----
-
-## Access Tiers
+## Access Tiers — Full Comparison
 
 | Feature | Trial | Premium |
 |---|---|---|
@@ -396,6 +405,10 @@ daeg-omnis/
 │   ├── client.txt          torch + requests only
 │   └── dev.txt             Cython + testing + linting
 │
+├── tests/                  placeholder — see tests/README.md
+├── benchmarks/             placeholder — see benchmarks/README.md
+├── results/                placeholder — see results/README.md
+├── docs/                   documentation index
 └── README.md               This file
 ```
 
